@@ -4,7 +4,7 @@ A realistic precision rifle range that runs in your browser: https://onebenchran
 
 And its sibling, Sight Picture, a clay target trainer: https://onebenchrange.github.io/clays/
 
-Rifles, builds and scores are saved in your own browser. Nothing you save is sent anywhere.
+Rifles, builds and scores are saved in your own browser. Nothing you save is sent anywhere. Sight Picture adds one to a counter each time it is opened, with nothing about who opened it.
 
 ## Credits
 

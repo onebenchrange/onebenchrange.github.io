@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#141513">
+<meta name="apple-mobile-web-app-title" content="Counts">
+<title>Counts</title>
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<link rel="stylesheet" href="../font.css">
+<style>
+*{box-sizing:border-box}html{background:#141513;color:#f4f1ea;-webkit-text-size-adjust:100%}[hidden]{display:none!important}
+body{margin:0 auto;max-width:620px;font:500 18px/1.35 "Zilla Slab","Roboto Slab",Rockwell,Georgia,serif;padding:max(26px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(40px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));font-variant-numeric:tabular-nums}
+header{display:flex;justify-content:space-between;align-items:center;gap:16px}h1{font-size:24px;font-weight:600;margin:0}h2{font-size:21px;font-weight:600;margin:38px 0 4px}
+button{height:44px;padding:0 18px;border:0;border-radius:6px;background:#2a2d29;color:#f4f1ea;font:inherit;font-weight:600}button:focus-visible{outline:3px solid #ffd23f;outline-offset:2px}button:disabled{opacity:.6}
+#big{margin:26px 0 0;font-size:84px;line-height:1;font-weight:700}#sub{margin:6px 0 0;font-size:21px}
+p.q{margin:12px 0 0;color:#bdb9ae;font-size:16px}
+table{width:100%;border-collapse:collapse;margin-top:8px}th{font-weight:500;color:#bdb9ae;font-size:16px;padding:6px 0;vertical-align:bottom}td{border-top:1px solid #34372f;padding:12px 0}th+th,td+td{text-align:right;padding-left:12px}td:first-child{font-weight:600}td small{display:block;font-weight:500;font-size:15px;color:#bdb9ae}td.m{color:#ffd23f;font-weight:700;font-size:22px}
+</style>
+</head>
+<body>
+<header><h1>Sight Picture</h1><button id="go" type="button" hidden>Refresh</button></header>
+<main id="m" hidden>
+<p id="big">–</p><p id="sub"></p>
+<h2>By password</h2>
+<table><thead><tr><th scope="col" style="text-align:left">Password</th><th scope="col">Devices</th><th scope="col">Today</th><th scope="col">Opens</th></tr></thead><tbody id="r"></tbody></table>
+<h2>Last 7 days</h2>
+<table><thead id="wh"></thead><tbody id="w"></tbody></table>
+<p class="q" id="nt"></p>
+</main>
+<p class="q" id="s" role="status">Loading</p>
+<script type="module">const a=t=>document.getElementById(t),k=t=>Uint8Array.from(atob(t),r=>r.charCodeAt(0)),x=k("xW22eQ9Y/f/9yJRBtvrRPurnTA2Isx5jQ/y+YV6TisUGe5JiHYyVzL1gvMeGmDxynYcpCmezsTYZlbvyFD+erCrboxIXJOl8paS6R4nGy0Eg9ZX3233uz79ZCtvAWVcqLe9QzmWjPHqhz/oOglBHLywCjY/OUYs2go0e4hcMToPBLh5uN2PzvWvWpoeZ/v9kP4DbeDLFd9Y2S+PbkgKbueYNhrV/cXIuLFzjJ4N/8syKVIGjrgSLaT84D/lq/6lLfwrU0a0j1zeA4taMpmrWhqhlTrqLpTD0Y9ytXP5H31jPYMO1JFM0cEjXh35yZz65F6YPCL6eHUVxGomA3dk="),L="https://abacus.jasoncameron.dev/get/",S=t=>{try{return localStorage.getItem(t)}catch{return null}},b=(t,r)=>{try{localStorage.setItem(t,r)}catch{}},v=t=>new Intl.DateTimeFormat("en-CA",{timeZone:"America/New_York",year:"numeric",month:"2-digit",day:"2-digit"}).format(t),w=t=>new Promise(r=>setTimeout(r,t)),u=t=>t==null?"?":t.toLocaleString("en-US"),A=t=>t.every(r=>r==null)?null:t.reduce((r,o)=>r+(o||0),0);let l=null,p=!1;async function Y(t){for(let r=0;r<4;r++){let o;try{o=await fetch(L+l.ns+"/"+t,{cache:"no-store",credentials:"omit",referrerPolicy:"no-referrer"})}catch{await w(700);continue}if(o.status===404)return 0;if(o.status===429){await w(3500*(r+1));continue}if(o.ok){const m=(await o.json()).value;return Number.isFinite(m)?m:null}await w(700)}return null}async function C(){if(p)return;p=!0,a("go").disabled=!0,a("go").textContent="Checking";const t=Date.now(),r=[...new Set(Array.from({length:7},(e,n)=>v(t-n*864e5)))].filter(e=>e>=l.since),o={},m=[],h=JSON.parse(S("sp_past")||"{}");for(const e of l.rows){o[e.c]={};for(const n of["t","n",...r]){const s=n.length>1&&n<v(t-864e5),i=e.c+"-"+(n.length>1?"d"+n.replace(/-/g,""):n);s&&h[i]!=null?o[e.c][n]=h[i]:m.push(async()=>{const c=o[e.c][n]=await Y(i);s&&c!=null&&(h[i]=c)})}}await Promise.all([0,1,2,3].map(async()=>{for(;m.length;)await m.shift()()})),b("sp_past",JSON.stringify(h));const y=e=>A(l.rows.map(n=>o[n.c][e])),T=r[0],D=l.rows.some(e=>o[e.c].t==null),d=(e,n,s,i)=>{const c=document.createElement(n);return c.textContent=s,i&&(c.className=i),e.append(c),c},f=()=>document.createElement("tr");a("big").textContent=u(y("t")),a("sub").textContent=(y("t")===1?"time opened":"times opened")+", "+u(y(T))+" today",a("r").replaceChildren(...l.rows.map(e=>{const n=f(),s=d(n,"td",e.n),i=document.createElement("small"),c=e.x&&new Intl.DateTimeFormat("en-US",{timeZone:"America/New_York",month:"short",day:"numeric"}).format(e.x);return i.textContent=e.r?"Turned off":e.x?e.x<t?"Ended "+c:"Ends "+c:"No end date",s.append(i),d(n,"td",u(o[e.c].n)),d(n,"td",u(o[e.c][T])),d(n,"td",u(o[e.c].t),"m"),n}));const g=f();d(g,"th","Day").style.textAlign="left";for(const e of l.rows)d(g,"th",e.n);a("wh").replaceChildren(g),a("w").replaceChildren(...r.map((e,n)=>{const s=f();d(s,"td",n?new Date(e+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",weekday:"short",month:"short",day:"numeric"}):"Today");for(const i of l.rows)d(s,"td",u(o[i.c][e]));return s})),a("nt").textContent="Counting began "+new Date(l.since+"T12:00:00Z").toLocaleDateString("en-US",{timeZone:"UTC",month:"long",day:"numeric",year:"numeric"})+". Days change at midnight Eastern.",a("s").textContent=D?"The counting service didn’t answer for some of these. Try Refresh in a minute.":"Checked at "+new Date().toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}),a("m").hidden=a("go").hidden=!1,a("go").disabled=!1,a("go").textContent="Refresh",p=!1}(async()=>{const t=location.hash.slice(1)||S("sp_view");if(!t){a("s").textContent="This page opens from its private link.";return}try{const r=await crypto.subtle.importKey("raw",await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)),"AES-GCM",!1,["decrypt"]);l=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:"AES-GCM",iv:x.subarray(0,12)},r,x.subarray(12))))}catch{a("s").textContent="This link isn’t right. Open the full private link.";return}b("sp_view",t),a("go").onclick=C,document.addEventListener("visibilitychange",()=>{document.hidden||C()}),await C()})();</script>
+</body>
+</html>
