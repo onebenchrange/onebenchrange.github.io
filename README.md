@@ -10,4 +10,5 @@ Rifles, builds and scores are saved in your own browser. Nothing you save is sen
 
 - [three.js](https://threejs.org) 0.160, MIT license (`lib/THREE-LICENSE.txt`)
 - Surface textures from [ambientCG](https://ambientcg.com) and [Poly Haven](https://polyhaven.com), CC0
+- Applause from freesound.org clips by AlaskaRobotics, snakebarney and Clagnut, CC0. The cheers are synthetic voices
 - Zilla Slab, SIL Open Font License (`FONT-LICENSE.txt`)
