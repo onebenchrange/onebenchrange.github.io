@@ -4,7 +4,7 @@ A realistic precision rifle range that runs in your browser: https://onebenchran
 
 And its sibling, Sight Picture, a clay target trainer: https://onebenchrange.github.io/clays/
 
-Rifles, builds and scores are saved in your own browser. Nothing you save is sent anywhere. Sight Picture adds one to a counter when a device first reaches the password screen and each time the game is opened, and counts the minutes it is open on each device. A device is only a number there, with nothing about who is using it.
+Rifles, builds and scores are saved in your own browser. Nothing you save is sent anywhere. Sight Picture adds one to a counter each time the game is opened, and counts the minutes it is open on each device. A device is only a number there, with nothing about who is using it.
 
 ## Credits
 
